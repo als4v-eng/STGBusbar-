@@ -1,0 +1,52 @@
+{
+  "name": "busbar-search",
+  "version": "1.0.0",
+  "description": "Busbar Search - steam turbine electrical distribution",
+  "main": "main.js",
+  "author": "Busbar Search",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64",
+    "postinstall": "node copy-ocr.js"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "tesseract.js": "^5.1.1",
+    "@tesseract.js-data/eng": "^1.0.0"
+  },
+  "build": {
+    "appId": "com.busbar.search",
+    "productName": "Busbar Search",
+    "files": [
+      "main.js",
+      "preload.js",
+      "www/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Busbar Search"
+    }
+  }
+}
