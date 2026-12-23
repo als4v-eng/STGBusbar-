@@ -1,0 +1,9 @@
+{
+  "appId": "com.busbar.search",
+  "appName": "Busbar Search",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never"
+  },
+  "backgroundColor": "#F5F6F8"
+}
