@@ -12,11 +12,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Use Xcode 15.4 (stable with Capacitor 6)
+      - name: Select the newest Xcode 16
         working-directory: .
         run: |
           set -e
-          if [ -d /Applications/Xcode_15.4.app ]; then sudo xcode-select -s /Applications/Xcode_15.4.app; fi
+          X=$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
           xcodebuild -version
       - name: Create the iOS project
         run: |
