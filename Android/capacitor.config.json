@@ -1,9 +1,0 @@
-{
-  "appId": "com.busbar.search",
-  "appName": "Busbar Search",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  },
-  "backgroundColor": "#F5F6F8"
-}
